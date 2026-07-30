@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Viktorina</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #f4f4f9; padding: 20px; color: #333; }
+    .card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .btn { display: block; width: 100%; padding: 12px; margin: 8px 0; border: none; background: #2481cc; color: white; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    .btn:hover { background: #1a5f96; }
+    .score { font-size: 20px; text-align: center; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<div class="card" id="quiz-box">
+  <h3 id="question">Savol yuklanmoqda...</h3>
+  <div id="options"></div>
+</div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.expand();
+
+  const questions = [
+    { q: "1. O'zbekistonning poytaxti qaysi shahar?", opts: ["Toshkent", "Samarqand", "Buxoro"], a: 0 },
+    { q: "2. Dunyodagi eng katta ummon qaysi?", opts: ["Atlantika", "Tinch okeani", "Hind okeani"], a: 1 },
+    { q: "3. Quyosh tizimidagi eng katta planeta qaysi?", opts: ["Mars", "Yupiter", "Saturn"], a: 1 },
+    { q: "4. Dasturlashda JavaScript qaysi maqsadda ishlatiladi?", opts: ["Veb-saytlar yaratish", "Video montaj", "3D modellashtirish"], a: 0 },
+    { q: "5. O'zbekiston Respublikasining birinchi Prezidenti kim?", opts: ["Shavkat Mirziyoyev", "Islam Karimov", "Sharof Rashidov"], a: 1 },
+    { q: "6. Dunyodagi eng uzun daryo qaysi?", opts: ["Amazonka", "Nil", "Misisipi"], a: 1 },
+    { q: "7. Inson tanasidagi eng katta organ qaysi?", opts: ["Jigar", "Yurak", "Teri"], a: 2 },
+    { q: "8. Kompyuterning 'miyasi' nima hisoblanadi?", opts: ["RAM", "Protsessor (CPU)", "Qattiq disk (SSD)"], a: 1 },
+    { q: "9. 'O'tkan kunlar' romani muallifi kim?", opts: ["Abdulla Qodiriy", "Cho'lpon", "O'tkir Hoshimov"], a: 0 },
+    { q: "10. Telegraf.js qaysi dasturlash tili kutubxonasi?", opts: ["Python", "JavaScript (Node.js)", "PHP"], a: 1 }
+  ];
+
+  let currentQ = 0;
+  let score = 0;
+
+  function loadQuestion() {
+    if (currentQ >= questions.length) {
+      document.getElementById('quiz-box').innerHTML = `
+        <div class="score">
+          🎉 Viktorina tugadi!<br><br>
+          Siz 10 tadan <b>${score}</b> ta to'g'ri javob berdingiz.
+        </div>
+      `;
+      return;
+    }
+
+    const q = questions[currentQ];
+    document.getElementById('question').innerText = q.q;
+    const optsDiv = document.getElementById('options');
+    optsDiv.innerHTML = '';
+
+    q.opts.forEach((opt, index) => {
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.innerText = opt;
+      btn.onclick = () => {
+        if (index === q.a) score++;
+        currentQ++;
+        loadQuestion();
+      };
+      optsDiv.appendChild(btn);
+    });
+  }
+
+  loadQuestion();
+</script>
+</body>
+</html>
